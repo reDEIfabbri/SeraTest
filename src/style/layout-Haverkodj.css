@@ -1,0 +1,37 @@
+section.info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Gradient border that respects border-radius:
+   the solid fill is clipped to the padding box, the gradient shows through the transparent border. */
+section.info table {
+    width: 100%;
+    border: 5px solid transparent;
+    border-collapse: separate;
+    border-radius: 10px 55px / 60px;
+    padding: 0.5rem 0.75rem;
+    /* Top layer: translucent page-colour tint over the padding box, so the same gradient
+       as the border shows through (25%) inside the table. */
+    background:
+        linear-gradient(rgba(246, 239, 225, 0.75), rgba(246, 239, 225, 0.75)) padding-box,
+        var(--border-gradient, linear-gradient(34deg, #f12711 0%, #f5af19 100%)) border-box;
+    font-size: 2rem;
+}
+
+section.info table:nth-of-type(1) {
+    --border-gradient: linear-gradient(34deg, #f12711 0%, #f5af19 100%);
+}
+
+section.info table:nth-of-type(2) {
+    --border-gradient: linear-gradient(34deg, #134E5E 0%, #71B280 100%);
+}
+
+section.info table:nth-of-type(3) {
+    --border-gradient: linear-gradient(34deg, #800020 0%, #BC9675 100%);
+}
+
+td:nth-child(even) {
+    text-align: right;
+}

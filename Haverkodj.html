@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns="http://www.w3.org/1999/html">
+
+<head>
+    <meta content="no-cache, must-revalidate" http-equiv="cache-control">
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        content="A pécsi Collegium Seraphicum egy ferences lelkiségű szakkollégium egyetemisták számára, amely befogadó közösséget, hitéletet és szakmai fejlődési lehetőséget kínál."
+        name="description">
+    <meta
+        content="kollégium, szakkollégium, Pécs, egyetem, ferences, keresztény, Collegium Seraphicum, PTE, egyetemi szállás"
+        name="keywords">
+
+    <title> Collegium Seraphicum | Ferences Szakkollégium Pécs </title>
+
+    <!-- Add icon library, for social media buttons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- Add layout for different pages, style design also could be different, for now it seems to be working -->
+    <link href="/src/style/layout-main.css" rel="stylesheet" type="text/css" />
+    <link href="/src/style/layout-Haverkodj.css" rel="stylesheet" type="text/css" />
+
+    <link href="/src/style/design.css" rel="stylesheet" type="text/css" />
+    <link href="/src/pictures/honlap_kepek/Tau.png" rel="icon">
+
+    <script src="/src/scripts/slideshow.js"></script>
+
+    <script>
+        const deviceName = navigator?.userAgentData?.platform || navigator?.platform;
+        console.log(deviceName);
+
+        function isItMobile(OSandPlatform) {
+            const OSandPlatformArray = OSandPlatform.split(" ");
+            const OS = OSandPlatformArray[0];
+            const Platform = OSandPlatformArray[1];
+
+            if (OS == "Linux" && Platform.startsWith("arm")) {
+                window.location = "mobile_version.html";
+            } else if (navigator.platform === "iPhone") {
+                window.location = "mobile_version.html";
+            }
+        }
+
+        isItMobile(deviceName);
+    </script>
+    <script src="/src/scripts/footer.js"></script>
+
+</head>
+
+<body>
+    <div class="heading">
+        <header ID="long-logo">
+            <!--        <img alt="a kollégium logója" src="/Arculati_Elemek/Logo/logo-long.png"> --->
+            <img alt="karácsonyi logó" src="/src/karacsonyiLogo.webp"
+                style="width: 90%; height: auto;"><!--         ez a téli logó --->
+        </header>
+
+        <header ID="social">
+            <a class="fa fa-facebook" href="https://www.facebook.com/Seraphicum/" target="_blank"></a>
+            <a class="fa fa-instagram" href="https://www.instagram.com/szeraf_koli/" target="_blank"></a>
+            <a class="fa fa-youtube" href="https://www.youtube.com/channel/UCpOokV3I5dHLWZNzvOiJa1w"
+                target="_blank"></a>
+        </header>
+    </div>
+
+    <div class="navbar">
+        <nav id="navigation-bar">
+            <ul>
+                <li><a href="/index.html"> Kezdőlap </a></li>
+                <li><a href="/Rolunk.html"> Rólunk </a></li>
+                <li><a href="/tevekenyseg.html"> Programok </a></li>
+                <li><a href="/szakmainap.html"> Szakmai nap </a></li>
+                <li><a href="/felveteli.html" id="felveteli"> Felvételi </a></li>
+                <li><a href="/Galeria.html"> Galéria </a></li>
+                <li><a href="/media.html"> Média </a></li>
+                <li><a href="/Dokumentumok.html"> Dokumentumok </a></li>
+                <li><a href="/diakbizotsag.html"> DiákBizottság </a></li>
+                <li><a href="/FerencEST.html"> FerencEST </a></li>
+                <li><a href="/Felujitasok.html"> Felújítások </a></li>
+                <li><a href="/Tamogatok.html"> Támogatások </a></li>
+                <li><a href="/herald.html"> Szeráf Heráld </a></li>
+                <li><a href="/Haverkodj.html" id="active"> Haverkodj a Szeráfban! </a></li>
+                <li><a href="https://youtu.be/6jJkdRaa04g?t=35"> Easter Egg </a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="content">
+        <h1>Haverkodj a Szeráfban!</h1>
+        <h1>Legközlebb <span class="next-event"> 12.10.</span>-én!</h1>
+        <span class="description">
+            Várunk szeretettel minden hónap második Csütörtökén a Szeráfban, ha nyitott vagy új ismeretségekre egy
+            befogadó,
+            keresztény ifjúsági közösségben. Tölts el egy estét kötetlen társasozással, jó beszélgetésekkel és közös
+            programokkal,
+            olyan fiatalok társaságában, akik hasonló értékeket és érdeklődési kört osztanak. Gyere el bátran,
+            kapcsolódj ki
+            velünk,
+            és találj új barátokra!
+        </span>
+        <br>
+        <br>
+        <section class="info">
+            <table>
+                <tr>
+                    <td>Időpont</td>
+                    <td>Minden hónap második csütörtökén 19 órától</td>
+                </tr>
+            </table>
+
+            <table>
+                <tr>
+                    <td>Részvétel</td>
+                    <td>Ingyenes, hozzájárulások elfogadhatók társas és táplálék formájában</td>
+                </tr>
+            </table>
+
+            <table>
+                <tr>
+                    <td>Helyszín</td>
+                    <td><a href="https://maps.app.goo.gl/P4mE8MZ7gmkq8kEY9">7621 Pécs, Ferencesek utcája 35.</a></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="rounded-wrapper"><iframe class="map"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2767.7994961947193!2d18.222906099999996!3d46.075039!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4742b1988b2f0679%3A0x7e9f06914b0f2ff4!2sCollegium%20Seraphicum!5e0!3m2!1sen!2shu!4v1796138109594!5m2!1sen!2shu"
+                                width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                    </td>
+                </tr>
+            </table>
+        </section>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        (() => {
+            const secondThu = (y, m) => new Date(y, m, 8 + ((4 - new Date(y, m, 1).getDay() + 7) % 7));
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            let next = secondThu(today.getFullYear(), today.getMonth());
+            if (next < today) next = secondThu(today.getFullYear(), today.getMonth() + 1);
+            const fmt = n => String(n).padStart(2, "0");
+            const el = document.querySelector(".next-event");
+            if (el) el.textContent = `${fmt(next.getMonth() + 1)}.${fmt(next.getDate())}.`;
+        })();
+    </script>
+</body>
+
+</html>
