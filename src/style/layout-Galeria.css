@@ -16,6 +16,7 @@ div.years {
 
 section.year {
     margin: 0;
+    transition: background 0.2s, opacity 0.2s;
     text-align: center;
     background: #ecc684;
     border-radius: 1rem;
@@ -53,43 +54,106 @@ section.year > p {
 }
 
 section.viewer {
+    position: relative;
     width: 100%;
-    height: 95vh;
+    height: 85vh;
+    max-height: 90vh;
     margin: 0;
+    padding: 0.5rem 0;
     text-align: center;
     background: #ecc68455;
     border-radius: 1rem;
     display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) 3.5rem;
+    grid-template-rows: minmax(0, 1fr);
     grid-template-areas: "prev image next";
-    grid-auto-columns: auto;
+    align-items: center;
+    overflow: hidden;
     grid-column: 1 / -1; /* Make the viewer span the full width of the grid */
 }
 
 section.viewer > img.viewed-picture {
-    margin: 0 auto;
-    max-height: 95vh;
     grid-area: image;
+    margin: 0 auto;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
 }
 
-section.viewer > div.butt {
+section.viewer > .butt {
+    border: none;
     border-radius: 1rem;
     background: #ecc68455;
-    align-content: center;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #3d311d;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
 }
 
-section.viewer > div.butt#prev {
+section.viewer > .butt.prev {
     grid-area: prev;
 }
 
-section.viewer > div.butt#next {
+section.viewer > .butt.next {
     grid-area: next;
 }
 
-section.viewer > div.butt:hover {
+section.viewer > .butt:hover {
     background: #ecc684;
 }
 
-section.viewer > div.butt > a {
-    margin: 1rem;
-    font-size: 2rem;
+section.viewer > .viewer-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 4.25rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: none;
+    border-radius: 50%;
+    background: #615033;
+    color: #fff;
+    font-size: 1.25rem;
+    cursor: pointer;
+    z-index: 1;
+}
+
+section.viewer > .viewer-close:hover {
+    background: #3d311d;
+}
+
+section.viewer > .viewer-counter {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.2rem 0.9rem;
+    border-radius: 999px;
+    background: #615033;
+    color: #fff;
+    font-size: 1rem;
+    z-index: 1;
+}
+
+@media only screen and (max-width: 700px) {
+    section.viewer {
+        grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
+        height: 70vh;
+    }
+
+    section.viewer > .butt {
+        font-size: 1.5rem;
+    }
+
+    section.viewer > .viewer-close {
+        right: 3.25rem;
+    }
 }

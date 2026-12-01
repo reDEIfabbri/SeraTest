@@ -1,3 +1,22 @@
+/* ---------- Typography ---------- */
+div.content h1 {
+    text-align: left;
+    margin: 0.4rem 0;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+div.content h1+h1 {
+    font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+    margin-bottom: 0.75rem;
+}
+
+.description {
+    display: block;
+    font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+    line-height: 1.5;
+}
+
+/* ---------- Info tables ---------- */
 section.info {
     display: flex;
     flex-direction: column;
@@ -5,19 +24,18 @@ section.info {
 }
 
 /* Gradient border that respects border-radius:
-   the solid fill is clipped to the padding box, the gradient shows through the transparent border. */
+   the translucent tint is clipped to the padding box, the gradient shows through the transparent border
+   and (25%) through the tint inside the table. */
 section.info table {
+    display: block;
     width: 100%;
     border: 5px solid transparent;
-    border-collapse: separate;
     border-radius: 10px 55px / 60px;
-    padding: 0.5rem 0.75rem;
-    /* Top layer: translucent page-colour tint over the padding box, so the same gradient
-       as the border shows through (25%) inside the table. */
+    padding: 0.75rem 1.75rem;
     background:
         linear-gradient(rgba(246, 239, 225, 0.75), rgba(246, 239, 225, 0.75)) padding-box,
         var(--border-gradient, linear-gradient(34deg, #f12711 0%, #f5af19 100%)) border-box;
-    font-size: 2rem;
+    font-size: clamp(1.15rem, 2.2vw, 1.75rem);
 }
 
 section.info table:nth-of-type(1) {
@@ -32,6 +50,157 @@ section.info table:nth-of-type(3) {
     --border-gradient: linear-gradient(34deg, #800020 0%, #BC9675 100%);
 }
 
-td:nth-child(even) {
+/* Rows become flex containers so label and value never collide */
+section.info tbody {
+    display: block;
+}
+
+section.info tr {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+}
+
+section.info td {
+    padding: 0.25rem 0;
+}
+
+section.info td:nth-child(even) {
     text-align: right;
+}
+
+/* Single-cell rows (the map) span the whole table */
+section.info td:only-child {
+    flex: 1 1 100%;
+    width: 100%;
+    text-align: left;
+}
+
+/* ---------- Map ---------- */
+.rounded-wrapper {
+    width: 100%;
+    border-radius: 8px 40px / 44px;
+    overflow: hidden;
+}
+
+iframe.map {
+    display: block;
+    width: 100%;
+    height: 450px;
+}
+
+/* ---------- Tablet ---------- */
+@media only screen and (max-width: 1081px) {
+    section.info table {
+        border-radius: 10px 35px / 40px;
+        padding: 0.75rem 1.25rem;
+        font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+    }
+
+    section.info tr {
+        gap: 1rem;
+    }
+
+    .rounded-wrapper {
+        border-radius: 8px 25px / 28px;
+    }
+
+    iframe.map {
+        height: 360px;
+    }
+}
+
+/* ---------- Narrow screens ---------- */
+@media only screen and (max-width: 650px) {
+    section.info table {
+        border-radius: 8px 20px / 24px;
+        padding: 0.5rem 1rem;
+    }
+
+    section.info tr {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+
+    section.info td:nth-child(even) {
+        text-align: left;
+    }
+
+    .rounded-wrapper {
+        border-radius: 8px 16px / 18px;
+    }
+
+    iframe.map {
+        height: 280px;
+    }
+}
+
+
+/* Single-cell rows (the map) span the whole table */
+section.info td:only-child {
+    flex: 1 1 100%;
+    width: 100%;
+    text-align: left;
+}
+
+/* ---------- Map ---------- */
+.rounded-wrapper {
+    width: 100%;
+    border-radius: 8px 40px / 44px;
+    overflow: hidden;
+}
+
+iframe.map {
+    display: block;
+    width: 100%;
+    height: 450px;
+}
+
+/* ---------- Tablet ---------- */
+@media only screen and (max-width: 1081px) {
+    section.info table {
+        border-radius: 10px 35px / 40px;
+        padding: 0.75rem 1.25rem;
+        font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+    }
+
+    section.info tr {
+        gap: 1rem;
+    }
+
+    .rounded-wrapper {
+        border-radius: 8px 25px / 28px;
+    }
+
+    iframe.map {
+        height: 360px;
+    }
+}
+
+/* ---------- Narrow screens ---------- */
+@media only screen and (max-width: 650px) {
+    section.info table {
+        border-radius: 8px 20px / 24px;
+        padding: 0.5rem 1rem;
+    }
+
+    section.info tr {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+
+    section.info td:nth-child(even) {
+        text-align: left;
+    }
+
+    .rounded-wrapper {
+        border-radius: 8px 16px / 18px;
+    }
+
+    iframe.map {
+        height: 280px;
+    }
 }
