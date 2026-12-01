@@ -15,7 +15,7 @@ div.heading {
     width: 100%;
 }
 
-div.heading > header > img {
+div.heading>header>img {
     display: block;
     margin-left: auto;
     margin-right: auto;
@@ -71,7 +71,7 @@ div.navbar nav ul li a#active {
     opacity: 100%;
 }
 
-div.navbar > nav > ul li a#felveteli {
+div.navbar>nav>ul li a#felveteli {
     color: rgb(194, 62, 29);
     opacity: unset;
 }
@@ -90,25 +90,25 @@ div.navbar nav ul li a#felveteli:hover {
     opacity: 100%;
 }
 
-div.footing > footer {
+div.footing>footer {
     width: 100%;
 }
 
-div.footing > footer#left {
+div.footing>footer#left {
     font-size: x-large;
     grid-area: footl;
     margin: 0 20px;
     height: 100%;
 }
 
-div.footing > footer#right {
+div.footing>footer#right {
     grid-area: footr;
     margin: 0 20px;
     height: fit-content;
     width: fit-content;
 }
 
-div.footing > footer#right > img {
+div.footing>footer#right>img {
     width: 100%;
     height: auto;
 }
@@ -154,14 +154,14 @@ div.footing {
         gap: 20px;
     }
 
-    div.footing > footer#left,
-    div.footing > footer#middle,
-    div.footing > footer#right {
+    div.footing>footer#left,
+    div.footing>footer#middle,
+    div.footing>footer#right {
         width: 90%;
         margin: 0 auto;
     }
 
-    div.heading > header > img {
+    div.heading>header>img {
         display: block;
         margin-left: auto;
         margin-right: auto;
@@ -186,18 +186,18 @@ div.footing {
         margin-bottom: 10px;
     }
 
-    div.navbar > nav > ul li a {
+    div.navbar>nav>ul li a {
         margin-right: 5px;
     }
 
-    div.navbar > nav > ul li:last-child {
+    div.navbar>nav>ul li:last-child {
         display: none;
     }
 }
 
 @media only screen and (max-width: 800px) {
 
-    div.navbar > nav > ul li a {
+    div.navbar>nav>ul li a {
         font-size: 1.5em;
     }
 
@@ -210,13 +210,13 @@ div.footing {
         gap: 15px;
     }
 
-    div.footing > footer#left,
-    div.footing > footer#right {
+    div.footing>footer#left,
+    div.footing>footer#right {
         width: 95%;
         margin: 0 auto;
     }
 
-    div.heading > header > img {
+    div.heading>header>img {
         display: block;
         margin-left: auto;
         margin-right: auto;
@@ -232,6 +232,7 @@ div.footing {
         justify-content: center;
         gap: 10%;
     }
+
     .fa {
         width: 100%;
         min-width: 48px;
@@ -239,11 +240,11 @@ div.footing {
         margin-bottom: 10px;
     }
 
-    div.navbar > nav > ul li a {
+    div.navbar>nav>ul li a {
         margin-right: 0;
     }
 
-    div.navbar > nav > ul li:last-child {
+    div.navbar>nav>ul li:last-child {
         display: none;
     }
 }
@@ -257,12 +258,12 @@ div.banner {
     left: 0;
 }
 
-div.banner > p {
+div.banner>p {
     margin-top: 0;
     margin-bottom: 0;
 }
 
-div.banner > div {
+div.banner>div {
     margin-top: 0;
 }
 
@@ -298,7 +299,8 @@ img#SANYI {
 }
 
 /* Next & previous buttons */
-.prevp, .nextp {
+.prevp,
+.nextp {
     cursor: pointer;
     position: absolute;
     top: 50%;
@@ -320,7 +322,8 @@ img#SANYI {
 }
 
 /* On hover, add a black background color with a little bit see-through */
-.prevp:hover, .nextp:hover {
+.prevp:hover,
+.nextp:hover {
     background-color: rgba(0, 0, 0, 0.8);
 }
 
@@ -347,7 +350,8 @@ img#SANYI {
     transition: background-color 0.6s ease;
 }
 
-.active, .dot:hover {
+.active,
+.dot:hover {
     background-color: #717171;
 }
 
@@ -361,32 +365,39 @@ img#SANYI {
     from {
         opacity: 0.5
     }
+
     to {
         opacity: 1
     }
 }
 
-div.page, div.content {
+div.page,
+div.content {
     width: 90%;
     margin: 10px auto;
     gap: 10px;
 }
 
-div.page > section, div.content > section {
+div.page>section,
+div.content>section {
     max-width: 100%;
 }
 
-div.page > section > img, div.content > section > img {
+div.page>section>img,
+div.content>section>img {
     max-width: 100%;
     height: auto;
 }
 
-div.page > section > iframe, div.content > section > iframe {
+div.page>section>iframe,
+div.content>section>iframe {
     width: 100%;
 }
 
 @media only screen and (max-width: 800px) {
-    div.page, div.content {
+
+    div.page,
+    div.content {
         grid-template-columns: 1fr;
     }
 
