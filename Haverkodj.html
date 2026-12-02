@@ -88,18 +88,41 @@
     </div>
 
     <div class="content">
-        <h1>Haverkodj a Szeráfban!</h1>
-        <h1>Minden hónap második csütörtökén 19 órától</h1>
-        <span class="description">
-            Várunk szeretettel minden hónap második Csütörtökén a Szeráfban, ha nyitott vagy új ismeretségekre egy
-            befogadó,
-            keresztény ifjúsági közösségben. Tölts el egy estét kötetlen társasozással, jó beszélgetésekkel és közös
-            programokkal,
-            olyan fiatalok társaságában, akik hasonló értékeket és érdeklődési kört osztanak. Gyere el bátran,
-            kapcsolódj ki
-            velünk,
-            és találj új barátokra!
-        </span>
+        <div class="domino">
+            <section class="left">
+                <h1>Haverkodj a Szeráfban!</h1>
+                <h1>Minden hónap második csütörtökén 19 órától</h1>
+                <span class="description">
+                    Várunk szeretettel minden hónap második Csütörtökén a Szeráfban, ha nyitott vagy új ismeretségekre
+                    egy
+                    befogadó,
+                    keresztény ifjúsági közösségben. Tölts el egy estét kötetlen társasozással, jó beszélgetésekkel és
+                    közös
+                    programokkal,
+                    olyan fiatalok társaságában, akik hasonló értékeket és érdeklődési kört osztanak. Gyere el bátran,
+                    kapcsolódj ki
+                    velünk,
+                    és találj új barátokra!
+                </span>
+                <section class="gallery">
+                    <img alt="Haverkodj a Szeráfban 1" src="/src/pictures/haverkodj/1.webp" loading="lazy"
+                        decoding="async">
+                    <img alt="Haverkodj a Szeráfban 2" src="/src/pictures/haverkodj/2.webp" loading="lazy"
+                        decoding="async">
+                    <img alt="Haverkodj a Szeráfban 3" src="/src/pictures/haverkodj/3.webp" loading="lazy"
+                        decoding="async">
+                    <img alt="Haverkodj a Szeráfban 4" src="/src/pictures/haverkodj/4.webp" loading="lazy"
+                        decoding="async">
+                    <img alt="Haverkodj a Szeráfban 5" src="/src/pictures/haverkodj/5.webp" loading="lazy"
+                        decoding="async">
+                    <img alt="Haverkodj a Szeráfban 6" src="/src/pictures/haverkodj/6.webp" loading="lazy"
+                        decoding="async">
+                </section>
+            </section>
+            <section class="right">
+                <img alt="Haverkodj a Szeráfban!" src="/src/pictures/haverkodj/plakat.webp">
+            </section>
+        </div>
         <br>
         <br>
         <section class="info">
@@ -136,6 +159,13 @@
         </section>
     </div>
 
+    <dialog class="gallery-lightbox" id="gallery-lightbox">
+        <button type="button" class="lightbox-nav prev" aria-label="Előző kép">❮</button>
+        <img alt="" src="">
+        <button type="button" class="lightbox-nav next" aria-label="Következő kép">❯</button>
+        <button type="button" class="lightbox-close" aria-label="Bezárás">✕</button>
+    </dialog>
+
     <div id="footer-placeholder"></div>
 
     <script>
@@ -148,6 +178,34 @@
             const fmt = n => String(n).padStart(2, "0");
             const el = document.querySelector(".next-event");
             if (el) el.textContent = `${fmt(next.getMonth() + 1)}.${fmt(next.getDate())}.`;
+
+            const imgs = [...document.querySelectorAll("section.gallery img")];
+            const dialog = document.getElementById("gallery-lightbox");
+            if (!imgs.length || !dialog) return;
+            const modalImg = dialog.querySelector("img");
+            let idx = 0;
+
+            const show = (i) => {
+                idx = (i + imgs.length) % imgs.length;
+                modalImg.src = imgs[idx].src;
+                modalImg.alt = imgs[idx].alt;
+            };
+
+            imgs.forEach((img, i) => img.addEventListener("click", () => {
+                show(i);
+                dialog.showModal();
+            }));
+
+            dialog.querySelector(".prev").addEventListener("click", () => show(idx - 1));
+            dialog.querySelector(".next").addEventListener("click", () => show(idx + 1));
+            dialog.querySelector(".lightbox-close").addEventListener("click", () => dialog.close());
+            dialog.addEventListener("click", (e) => {
+                if (e.target === dialog) dialog.close();
+            });
+            dialog.addEventListener("keydown", (e) => {
+                if (e.key === "ArrowLeft") show(idx - 1);
+                else if (e.key === "ArrowRight") show(idx + 1);
+            });
         })();
     </script>
 </body>
